@@ -38,7 +38,7 @@ class ControllerTest extends TestCase
     {
         $controller = new Monitoring\Web\Controller('id', $this->createStub(Module::class));
         $controller->controls = [
-            'queue' => 'invalidControl'
+            'queue' => 'invalidControl',
         ];
         $this->expectException(web\HttpException::class);
         $this->expectExceptionCode(-1);
@@ -54,7 +54,7 @@ class ControllerTest extends TestCase
             ->method('execute')
             ->willThrowException(new \RuntimeException('Some exception'));
         $controller->controls = [
-            'queue' => $queue
+            'queue' => $queue,
         ];
         $view = $controller->actionControl('queue');
 
@@ -69,7 +69,7 @@ class ControllerTest extends TestCase
             ->method('execute')
             ->willReturn(['test' => 'test']);
         $controller->controls = [
-            'queue' => $queue
+            'queue' => $queue,
         ];
         $view = $controller->actionControl('queue');
 

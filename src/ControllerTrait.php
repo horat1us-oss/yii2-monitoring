@@ -31,10 +31,10 @@ trait ControllerTrait
 
         try {
             return $response->success(
-                $control->execute()
+                $control->execute(),
             );
         } catch (\Throwable $e) {
-            \Yii::error((string)$e, static::class);
+            \Yii::error((string) $e, static::class);
             return $response->fail($e);
         }
     }
@@ -73,7 +73,7 @@ trait ControllerTrait
         $reference = $this->controls()[$id] ?? null;
         if (is_null($reference)) {
             throw new \OutOfBoundsException(
-                "Control {$id} not found."
+                "Control {$id} not found.",
             );
         }
 

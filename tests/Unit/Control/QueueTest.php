@@ -18,7 +18,7 @@ class QueueTest extends TestCase
     {
         $queue = new Queue([
             'queue' => $this->createStub(\yii\queue\db\Queue::class),
-            'cache' => false
+            'cache' => false,
         ]);
 
         $this->expectException(base\InvalidConfigException::class);
@@ -53,7 +53,7 @@ class QueueTest extends TestCase
         $queue = new Queue([
             'queue' => $queueMock,
             'cache' => 'cache',
-            'timeout' => 4
+            'timeout' => 4,
         ]);
 
         $this->expectException(\Horat1us\Yii\Monitoring\Exception::class);
@@ -89,7 +89,7 @@ class QueueTest extends TestCase
         $queue = new Queue([
             'queue' => $queueMock,
             'cache' => 'cache',
-            'timeout' => 4
+            'timeout' => 4,
         ]);
 
         $this->expectException(\Horat1us\Yii\Monitoring\Exception::class);
@@ -121,7 +121,7 @@ class QueueTest extends TestCase
         $queue = new Queue([
             'queue' => $queueMock,
             'cache' => 'cache',
-            'timeout' => 1
+            'timeout' => 1,
         ]);
 
         $this->expectException(\Horat1us\Yii\Monitoring\Exception::class);
@@ -157,7 +157,7 @@ class QueueTest extends TestCase
         $queue = new Queue([
             'queue' => $queueMock,
             'cache' => 'cache',
-            'timeout' => 1
+            'timeout' => 1,
         ]);
 
         $this->assertArrayHasKey('type', $queue->execute());

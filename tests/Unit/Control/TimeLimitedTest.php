@@ -28,7 +28,7 @@ class TimeLimitedTest extends TestCase
         $this->expectExceptionMessage('Minimal or maximal time limit have to be specified as string');
         $this->expectExceptionCode(1);
         new Control\TimeLimited([
-            'control' => $this->createStub(Control\Cache::class)
+            'control' => $this->createStub(Control\Cache::class),
         ]);
     }
 
@@ -39,7 +39,7 @@ class TimeLimitedTest extends TestCase
         $this->expectExceptionCode(2);
         new Control\TimeLimited([
             'control' => $this->createStub(Control\Cache::class),
-            'min' => 'invalid'
+            'min' => 'invalid',
         ]);
     }
 
@@ -50,7 +50,7 @@ class TimeLimitedTest extends TestCase
         $this->expectExceptionCode(2);
         new Control\TimeLimited([
             'control' => $this->createStub(Control\Cache::class),
-            'max' => 'invalid'
+            'max' => 'invalid',
         ]);
     }
 
@@ -88,7 +88,7 @@ class TimeLimitedTest extends TestCase
                 'min' => '12:00:01',
                 'max' => null,
             ],
-            $timeLimited->execute()
+            $timeLimited->execute(),
         );
     }
 
@@ -110,7 +110,7 @@ class TimeLimitedTest extends TestCase
                 'min' => null,
                 'max' => '11:59:59',
             ],
-            $timeLimited->execute()
+            $timeLimited->execute(),
         );
     }
 

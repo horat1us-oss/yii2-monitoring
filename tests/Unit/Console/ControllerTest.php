@@ -49,7 +49,7 @@ class ControllerTest extends TestCase
         }
         $this->assertEquals(
             'Invalid output format option value. Available values: raw, json' . PHP_EOL,
-            $controller->errorOutput
+            $controller->errorOutput,
         );
     }
 
@@ -63,7 +63,7 @@ class ControllerTest extends TestCase
         $this->assertStringStartsWith("OK\t", $controller->output);
         $this->assertStringEndsWith(
             PHP_EOL . json_encode(['type' => 'cache'], JSON_PRETTY_PRINT) . PHP_EOL,
-            $controller->output
+            $controller->output,
         );
         $this->assertEquals('', $controller->errorOutput);
     }
@@ -121,7 +121,7 @@ class ControllerTest extends TestCase
                 'message' => 'Cache is unavailable',
                 'details' => ['type' => 'cache'],
             ],
-            $output['error']
+            $output['error'],
         );
         $this->assertEquals('', $controller->errorOutput);
     }
@@ -201,7 +201,7 @@ class ControllerTest extends TestCase
      */
     protected function createController(
         array $controls,
-        string $format = Response::FORMAT_RAW
+        string $format = Response::FORMAT_RAW,
     ): Monitoring\Console\Controller {
         $module = $this->createStub(base\Module::class);
         $config = [
@@ -221,7 +221,7 @@ class ControllerTest extends TestCase
             public function stderr($string)
             {
                 $this->errorOutput .= $string;
-                return strlen((string)$string);
+                return strlen((string) $string);
             }
         };
         $controller->controls = $controls;
@@ -242,7 +242,7 @@ class ControllerTest extends TestCase
     {
         $control = $this->createStub(Monitoring\ControlInterface::class);
         $control->method('execute')->willThrowException(
-            new Monitoring\Exception('Cache is unavailable', 101, ['type' => 'cache'])
+            new Monitoring\Exception('Cache is unavailable', 101, ['type' => 'cache']),
         );
 
         return $control;

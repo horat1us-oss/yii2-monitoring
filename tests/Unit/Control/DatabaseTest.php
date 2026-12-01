@@ -20,7 +20,7 @@ class DatabaseTest extends TestCase
 
         new Database([
             'db' => $this->createStub(db\Connection::class),
-            'query' => false
+            'query' => false,
         ]);
     }
 
@@ -42,7 +42,7 @@ class DatabaseTest extends TestCase
             'db' => $this->createStub(db\Connection::class),
             'query' => function () {
                 return 'select 1';
-            }
+            },
         ]);
 
         $this->assertEquals('select 1', $database->query);
@@ -62,7 +62,7 @@ class DatabaseTest extends TestCase
 
         $database = new Database([
             'db' => $db,
-            'assert' => 'result'
+            'assert' => 'result',
         ]);
 
         $this->assertNull($database->execute());
@@ -117,7 +117,7 @@ class DatabaseTest extends TestCase
 
         $database = new Database([
             'db' => $db,
-            'assert' => 'result'
+            'assert' => 'result',
         ]);
 
         $this->assertNull($database->execute());
@@ -142,7 +142,7 @@ class DatabaseTest extends TestCase
             'db' => $db,
             'assert' => function ($left) {
                 return false;
-            }
+            },
         ]);
 
         $this->assertNull($database->execute());
@@ -163,7 +163,7 @@ class DatabaseTest extends TestCase
         $database = new Database([
             'db' => $db,
             'query' => $query,
-            'assert' => 'result'
+            'assert' => 'result',
         ]);
 
         $this->assertNull($database->execute());

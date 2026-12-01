@@ -19,7 +19,7 @@ class LastInsertTest extends TestCase
         $this->expectExceptionCode(1);
 
         new LastInsert([
-            'query' => false
+            'query' => false,
         ]);
     }
 
@@ -29,7 +29,7 @@ class LastInsertTest extends TestCase
             'query' => function () {
                 return $this->createMock(db\Query::class);
             },
-            'interval' => 'PT3M'
+            'interval' => 'PT3M',
         ]);
 
         $this->assertEquals(new \DateInterval('PT3M'), $lastInsert->interval);
@@ -45,7 +45,7 @@ class LastInsertTest extends TestCase
             'query' => function () {
                 return $this->createMock(db\Query::class);
             },
-            'interval' => 'Invalid 123'
+            'interval' => 'Invalid 123',
         ]);
     }
 
@@ -58,7 +58,7 @@ class LastInsertTest extends TestCase
             'query' => function () {
                 return $this->createMock(db\Query::class);
             },
-            'interval' => false
+            'interval' => false,
         ]);
     }
 
@@ -74,7 +74,7 @@ class LastInsertTest extends TestCase
                     ->willReturn(null);
                 return $mock;
             },
-            'interval' => 'PT3M'
+            'interval' => 'PT3M',
         ]);
 
         $lastInsert->attribute = '"table"."column"';
@@ -99,7 +99,7 @@ class LastInsertTest extends TestCase
                 return $mock;
             },
             'interval' => 'PT3M',
-            'format' => 'Y-m-d'
+            'format' => 'Y-m-d',
         ]);
 
         $this->expectException(\Horat1us\Yii\Monitoring\Exception::class);
@@ -121,14 +121,14 @@ class LastInsertTest extends TestCase
                 return $mock;
             },
             'interval' => 'PT3M',
-            'format' => 'Y-m-d'
+            'format' => 'Y-m-d',
         ]);
 
         $this->expectException(\Horat1us\Yii\Monitoring\Exception::class);
         $this->expectExceptionMessageMatches(
             '/Последняя запись от '
             . '[0-9]{4}-(1[0-2]{1}|0[1-9]{1})-'
-            . '(0[0-9]{1}|[0-1]{1}[0-9]{1}|3[0-1]{1})T([0-1]{1}[0-9]{1}|2[0-4]{1}):[0-5]{1}/'
+            . '(0[0-9]{1}|[0-1]{1}[0-9]{1}|3[0-1]{1})T([0-1]{1}[0-9]{1}|2[0-4]{1}):[0-5]{1}/',
         );
         $this->expectExceptionCode(403);
 
@@ -146,13 +146,13 @@ class LastInsertTest extends TestCase
                     ->with('created_at')
                     ->willReturn(
                         (new \DateTime())->sub(new \DateInterval($interval))->add(new \DateInterval("PT6H"))->format(
-                            'Y-m-d'
-                        )
+                            'Y-m-d',
+                        ),
                     );
                 return $mock;
             },
             'interval' => $interval,
-            'format' => 'Y-m-d'
+            'format' => 'Y-m-d',
         ]);
 
         $result = $lastInsert->execute();

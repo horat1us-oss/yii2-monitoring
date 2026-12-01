@@ -43,14 +43,14 @@ class Controller extends web\Controller
             throw new web\NotFoundHttpException(
                 $exception->getMessage(),
                 static::CODE_NOT_FOUND,
-                $exception
+                $exception,
             );
         } catch (base\InvalidConfigException $e) {
             throw new web\HttpException(
                 503,
                 "Control {$id} has invalid configuration",
                 static::CODE_INVALID_CONFIGURATION,
-                $e
+                $e,
             );
         }
     }
@@ -68,7 +68,7 @@ class Controller extends web\Controller
                 503,
                 "Invalid controls configuration.",
                 static::CODE_INVALID_CONFIGURATION,
-                $exception
+                $exception,
             );
         }
     }

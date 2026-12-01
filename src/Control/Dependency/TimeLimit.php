@@ -42,7 +42,7 @@ class TimeLimit extends base\BaseObject implements ItemInterface, \JsonSerializa
         } elseif (!is_string($this->min)) {
             throw new base\InvalidConfigException(
                 "Minimal or maximal time limit have to be specified as string",
-                1
+                1,
             );
         }
     }
@@ -70,7 +70,7 @@ class TimeLimit extends base\BaseObject implements ItemInterface, \JsonSerializa
         if (preg_match(static::TIME_REGEX, $value) !== 1) {
             throw new base\InvalidConfigException(
                 "Invalid time format: {$value}",
-                2
+                2,
             );
         }
     }

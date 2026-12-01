@@ -13,8 +13,7 @@ class ControlTest extends TestCase
 {
     public function testFailWithoutException(): void
     {
-        $control = new class extends Control
-        {
+        $control = new class extends Control {
             public $message;
 
             public $code;

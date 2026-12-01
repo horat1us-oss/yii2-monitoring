@@ -30,6 +30,6 @@ class Item extends base\BaseObject implements ItemInterface
 
     public function match(): bool
     {
-        return (bool)call_user_func($this->match);
+        return (bool) call_user_func($this->match);
     }
 }

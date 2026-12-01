@@ -76,7 +76,7 @@ class View implements \JsonSerializable
     {
         if ($this->state === self::STATE_PENDING) {
             throw new \BadMethodCallException(
-                "Unable to convert to JSON: missing state"
+                "Unable to convert to JSON: missing state",
             );
         }
 

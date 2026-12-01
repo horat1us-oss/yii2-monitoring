@@ -46,7 +46,7 @@ class Queue extends Monitoring\Control
     {
         if (!is_array($this->cache) && !is_string($this->cache)) {
             throw new base\InvalidConfigException(
-                "Cache reference have to be specified as string or array"
+                "Cache reference have to be specified as string or array",
             );
         }
         /** @var caching\CacheInterface $cache */
@@ -56,9 +56,9 @@ class Queue extends Monitoring\Control
         $value = bin2hex(random_bytes(512));
 
         $job = new Queue\Job(compact('key', 'value') + [
-                'cache' => $this->cache,
-                'duration' => $this->timeout + 1,
-            ]);
+            'cache' => $this->cache,
+            'duration' => $this->timeout + 1,
+        ]);
 
         $id = $this->queue->push($job);
 
@@ -73,7 +73,7 @@ class Queue extends Monitoring\Control
                 $value,
                 $cacheValue,
                 'Ошибка чтения значения записанного из очереди',
-                static::CODE_VALUE
+                static::CODE_VALUE,
             );
 
             return $this->details();
@@ -82,7 +82,7 @@ class Queue extends Monitoring\Control
         throw new Monitoring\Exception(
             "Ошибка выполнения задачи в очереди",
             static::CODE_JOB,
-            $this->details()
+            $this->details(),
         );
     }
 
