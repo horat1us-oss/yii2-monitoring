@@ -1,5 +1,5 @@
 # Yii2 Monitoring
-[![PHP Composer](https://github.com/Horat1us/yii2-monitoring/actions/workflows/php.yml/badge.svg?branch=master)](https://github.com/Horat1us/yii2-monitoring/actions/workflows/php.yml)
+[![PHP Composer](https://github.com/horat1us-oss/yii2-monitoring/actions/workflows/php.yml/badge.svg?branch=master)](https://github.com/horat1us-oss/yii2-monitoring/actions/workflows/php.yml)
 [![codecov](https://codecov.io/gh/horat1us/yii2-monitoring/branch/master/graph/badge.svg)](https://codecov.io/gh/horat1us/yii2-monitoring)
 
 Package allows to define custom monitoring controls (rules) and execute them using web endpoints or console methods.  
