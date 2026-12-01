@@ -8,7 +8,7 @@
     "yiisoft/yii2": "^2.0.54"
   },
   "require-dev": {
-    "horat1us/yii2-asset-free": "^1.0",
+    "horat1us/yii2-asset-free": "^1.0.1",
     "php-mock/php-mock": "^2.5.0",
     "php-mock/php-mock-phpunit": "^2.15",
     "phpunit/phpunit": "^13.4",

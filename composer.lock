@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "03b8b208f9bee702d966c002434e3ae0",
+    "content-hash": "a2f75797c2653a2511785644672fb25d",
     "packages": [
         {
             "name": "cebe/markdown",
@@ -172,7 +172,8 @@
                 "issues": "https://github.com/Horat1us/yii2-asset-free/issues",
                 "source": "https://github.com/Horat1us/yii2-asset-free/tree/1.1.0"
             },
-            "time": "2026-10-25T19:21:33+00:00"
+            "time": "2026-10-25T19:21:33+00:00",
+            "published-time": "2026-10-25T19:34:26+00:00"
         },
         {
             "name": "yiisoft/yii2",
@@ -2778,5 +2779,5 @@
     "platform-overrides": {
         "php": "8.4.1"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
