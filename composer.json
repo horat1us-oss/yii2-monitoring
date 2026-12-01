@@ -8,11 +8,11 @@
     "yiisoft/yii2": "^2.0.54"
   },
   "require-dev": {
+    "friendsofphp/php-cs-fixer": "^3.95",
     "horat1us/yii2-asset-free": "^1.0.1",
     "php-mock/php-mock": "^2.5.0",
     "php-mock/php-mock-phpunit": "^2.15",
     "phpunit/phpunit": "^13.4",
-    "squizlabs/php_codesniffer": "^4.0",
     "yiisoft/yii2-queue": "^2.3.8"
   },
   "license": "MIT",
@@ -34,10 +34,10 @@
     }
   },
   "scripts": {
-    "lint": "phpcs --standard=PSR12 ./src ./tests",
-    "phpcbf": "phpcbf --standard=PSR12 ./src ./tests",
-    "cover": "phpunit --coverage-clover=coverage.xml",
-    "test": "phpunit"
+    "lint": "php-cs-fixer check --diff",
+    "fix": "php-cs-fixer fix",
+    "test": "phpunit",
+    "cover": "phpunit --coverage-clover=coverage.xml"
   },
   "suggest": {
     "wearesho-team/yii2-monitoring-fs": "Yii2 filesystem monitoring"
