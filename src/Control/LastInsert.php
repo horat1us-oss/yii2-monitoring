@@ -62,7 +62,7 @@ class LastInsert extends Monitoring\Control
         if (!$isValidQuery) {
             throw new base\InvalidConfigException(
                 "Query have to be specified as \\Closure or callable array",
-                1
+                1,
             );
         }
         if (is_string($this->interval)) {
@@ -72,12 +72,12 @@ class LastInsert extends Monitoring\Control
                 throw new base\InvalidConfigException(
                     "Invalid interval specification",
                     2,
-                    $e
+                    $e,
                 );
             }
         } elseif (!$this->interval instanceof \DateInterval) {
             throw new base\InvalidConfigException(
-                "Interval have to be specified as \\DateInterval or interval specification"
+                "Interval have to be specified as \\DateInterval or interval specification",
             );
         }
     }
@@ -98,7 +98,7 @@ class LastInsert extends Monitoring\Control
             true,
             is_string($value),
             "Последняя запись не найдена",
-            static::CODE_NOT_FOUND
+            static::CODE_NOT_FOUND,
         );
 
         $insertDateTime = \DateTime::createFromFormat($this->format, $value);
@@ -106,7 +106,7 @@ class LastInsert extends Monitoring\Control
             true,
             $insertDateTime instanceof \DateTime,
             "Ошибка получения времени записи",
-            static::CODE_INVALID_FORMAT
+            static::CODE_INVALID_FORMAT,
         );
 
         $expectedDateTime = date_create()->sub($this->interval);
@@ -118,7 +118,7 @@ class LastInsert extends Monitoring\Control
             $this->fail(
                 "Последняя запись от {$actual} при ожидании до {$expected}",
                 static::CODE_INTERVAL_REACHED,
-                compact('actual', 'expected')
+                compact('actual', 'expected'),
             );
         }
 

@@ -17,7 +17,7 @@ class Exception extends \Exception
         string $message,
         int $code,
         ?array $details = null,
-        ?\Throwable $previous = null
+        ?\Throwable $previous = null,
     ) {
         parent::__construct($message, $code, $previous);
         $this->details = $details;

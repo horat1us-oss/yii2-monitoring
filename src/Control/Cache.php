@@ -45,7 +45,7 @@ class Cache extends Monitoring\Control
             true,
             $isWritten,
             "Ошибка записи значения в кэш",
-            static::CODE_WRITE
+            static::CODE_WRITE,
         );
 
         $cacheContents = $this->cache->get($key);
@@ -53,7 +53,7 @@ class Cache extends Monitoring\Control
             $contents,
             $cacheContents,
             "Ошибка чтения значения из кэша",
-            static::CODE_READ
+            static::CODE_READ,
         );
 
         $isDeleted = $this->cache->delete($key);
@@ -61,7 +61,7 @@ class Cache extends Monitoring\Control
             true,
             $isDeleted,
             "Ошибка удаления значения из кэша",
-            static::CODE_DELETE
+            static::CODE_DELETE,
         );
 
         return $this->details();

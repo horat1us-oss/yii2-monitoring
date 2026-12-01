@@ -56,14 +56,14 @@ class Database extends Monitoring\Control
         ) {
             throw new base\InvalidConfigException(
                 "Query must be specified as string, \Closure or \yii\db\Query",
-                1
+                1,
             );
         }
 
         if (!is_scalar($this->assert) && !$this->assert instanceof \Closure) {
             throw new base\InvalidConfigException(
                 "Assert must be specified as scalar or \Closure",
-                2
+                2,
             );
         }
     }
@@ -81,7 +81,7 @@ class Database extends Monitoring\Control
                 [
                     'query' => $command->rawSql,
                 ],
-                $exception
+                $exception,
             );
         }
 
@@ -90,7 +90,7 @@ class Database extends Monitoring\Control
                 $this->assert,
                 $result,
                 "Неверный ответ запроса",
-                static::CODE_ASSERT
+                static::CODE_ASSERT,
             );
         } else {
             call_user_func($this->assert, $result) || $this->fail(
@@ -98,7 +98,7 @@ class Database extends Monitoring\Control
                 static::CODE_ASSERT,
                 [
                     'actual' => $result,
-                ]
+                ],
             );
         }
 

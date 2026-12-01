@@ -49,7 +49,7 @@ class ViewTest extends TestCase
                 'code' => $exception->getCode(),
                 'message' => $exception->getMessage(),
             ],
-            $clonedViewData['error']
+            $clonedViewData['error'],
         );
     }
 
@@ -76,7 +76,7 @@ class ViewTest extends TestCase
                 'message' => $exception->getMessage(),
                 'details' => $details,
             ],
-            $clonedViewData['error']
+            $clonedViewData['error'],
         );
     }
 

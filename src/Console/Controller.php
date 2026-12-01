@@ -31,7 +31,7 @@ class Controller extends console\Controller
     public function options($actionID)
     {
         $options = [
-            'format'
+            'format',
         ];
         return array_merge(parent::options($actionID), $options);
     }
@@ -114,7 +114,7 @@ class Controller extends console\Controller
     {
         $availableValues = [
             web\Response::FORMAT_RAW,
-            web\Response::FORMAT_JSON
+            web\Response::FORMAT_JSON,
         ];
 
         if (!in_array($this->format, $availableValues)) {

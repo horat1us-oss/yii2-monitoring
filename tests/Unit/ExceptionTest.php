@@ -28,7 +28,7 @@ class ExceptionTest extends TestCase
         $this->exception = new Monitoring\Exception(
             static::MESSAGE,
             static::CODE,
-            static::DETAILS
+            static::DETAILS,
         );
     }
 
@@ -51,7 +51,7 @@ class ExceptionTest extends TestCase
     {
         $this->assertStringEndsWith(
             'Details:' . PHP_EOL . '{"key":"value"}' . PHP_EOL,
-            (string)$this->exception
+            (string) $this->exception,
         );
     }
 }

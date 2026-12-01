@@ -20,7 +20,7 @@ abstract class Control extends base\BaseObject implements ControlInterface
         throw new Exception(
             $message,
             $code,
-            $details + $this->details()
+            $details + $this->details(),
         );
     }
 
