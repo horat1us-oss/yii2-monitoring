@@ -13,13 +13,13 @@ class TimeLimitedTest extends TestCase
 {
     use PHPMock;
 
-    protected const NAMESPACE = 'Horat1us\\Yii\\Monitoring\\Control\\Dependency';
+    protected const MOCK_NAMESPACE = 'Horat1us\\Yii\\Monitoring\\Control\\Dependency';
 
     public static function setUpBeforeClass(): void
     {
         parent::setUpBeforeClass();
         // Define the mock before TimeLimit::match() first calls date(), otherwise PHP keeps the global function
-        static::defineFunctionMock(static::NAMESPACE, 'date');
+        static::defineFunctionMock(static::MOCK_NAMESPACE, 'date');
     }
 
     public function testInvalidConfig(): void
@@ -116,7 +116,7 @@ class TimeLimitedTest extends TestCase
 
     protected function mockCurrentTime(string $time): void
     {
-        $date = $this->getFunctionMock(static::NAMESPACE, 'date');
+        $date = $this->getFunctionMock(static::MOCK_NAMESPACE, 'date');
         $date->expects($this->once())
             ->with('H:i:s')
             ->willReturn($time);
